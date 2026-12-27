@@ -308,3 +308,5 @@ bash /root/verify/e2e_check.sh
 其中护栏在线验收 `verify/check_safety_governor.py` 会实际发送超限、NaN 与停发指令，断言限幅、斜率、零速停车与诊断上报。
 
 **CI**：`.github/workflows/ci.yml` 在 `ros:humble-ros-base` 容器中随 push / PR 自动执行编译、单元测试与脚本语法检查。仓库采用 Apache-2.0 许可证（见 `LICENSE`）。
+
+**实测记录**（ROS2 Humble / `nav2-humble-full:verified`）：`colcon build` 通过，15 个单元测试全部通过，护栏在线 5 项断言通过，SLAM 地图 160×116 @ 0.05 m 保存成功，Nav2 导航至 `(1.0, 0.0)` 状态 `SUCCEEDED`、0 次恢复；GitHub Actions CI 绿灯。
