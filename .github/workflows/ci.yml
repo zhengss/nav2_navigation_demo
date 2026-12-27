@@ -41,7 +41,8 @@ jobs:
           cd /ws
           source /opt/ros/humble/setup.bash
           source install/setup.bash
-          python3 -m pytest -q src/nav2_demo/test/
+          # CI copies the whole repo into /ws/src/nav2_demo, so its package test dir is nested once more.
+          python3 -m pytest -q src/nav2_demo/src/nav2_demo/test/
           colcon test --packages-select nav2_demo --event-handlers console_direct+
 
       - name: Lint Python sources
