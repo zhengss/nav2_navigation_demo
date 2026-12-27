@@ -1,7 +1,8 @@
 #!/bin/bash
 # 一键端到端验收：编译 -> 单元测试 -> 安全护栏在线验证 -> SLAM 建图 -> Nav2 导航
 # 在 Docker 容器内执行：bash /root/verify/e2e_check.sh
-set -uo pipefail
+set -o pipefail
+# ROS2 setup.bash references unset AMENT_TRACE_SETUP_FILES, so keep nounset off.
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WS="${NAV2_WS:-/root/nav2_ws}"

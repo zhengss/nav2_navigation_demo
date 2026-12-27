@@ -289,13 +289,14 @@ xacro 常量 `pi` 重定义、ROS1 雷达插件名、差速插件话题 remap（
 
 订阅 QoS 为 `RELIABLE + VOLATILE + depth=1`，避免积压旧指令干扰看门狗；节点以 10 Hz 发布 `/diagnostics`（`diagnostic_msgs/msg/DiagnosticArray`），包含 `watchdog_active`、`last_cmd_age_s`、`invalid_count`、`clamp_count`、`rate_limit_count`。所有数值参数支持运行时动态设置，非法值（非有限数或 ≤0）会被拒绝。
 
-**单元测试**（`test/test_cmd_vel_safety.py`，共 14 个用例，兼容 pytest 与 unittest）：
+**单元测试**（`test/test_cmd_vel_safety.py`，共 15 个用例，兼容 pytest 与 unittest）：
 
 ```bash
-# 容器内
+# 容器内（项目同步到 /root 后）
 cd /root/nav2_ws && source /opt/ros/humble/setup.bash && source install/setup.bash
-python3 -m pytest -q /root/nav2_ws/src/nav2_demo/test/
-# 或 colcon test --packages-select nav2_demo && colcon test-result --verbose
+python3 -m pytest -q /root/test
+# 或在本地克隆目录中
+python3 -m pytest -q test/
 ```
 
 **一键端到端验收**（编译 → 单元测试 → 安全护栏在线行为 → SLAM 建图 → Nav2 导航）：
