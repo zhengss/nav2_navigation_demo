@@ -275,3 +275,35 @@ xacro 常量 `pi` 重定义、ROS1 雷达插件名、差速插件话题 remap（
 |---|---|
 | `docs/robot-realtime-control-architecture.docx` | 《机器人实时控制架构设计文档》v1.4：五层系统架构、运行时控制闭环、嵌入式实时控制、双足关节实时控制与 1 ms 时序、串口/CAN 桥接节点接口与状态机、CRC 字节级布局、实施路线 |
 | `docs/java-to-robotics-6-month-plan.xlsx` | 《Java 后端转机器人软件 6 个月进度表》：26 周任务拆解、交付物与验收标准，可按周打勾跟踪 |
+
+## 11. 安全护栏与工程化
+
+`cmd_vel_safety` 是 Nav2 与底盘之间唯一的指令闸门，保持 `/cmd_vel → /cmd_vel_safe` 契约不变，提供四层保护：
+
+| 保护 | 参数（可在 launch 或运行时修改） | 默认值 | 行为 |
+|---|---|---|---|
+| 限幅 | `max_linear` / `max_angular` | 0.4 m/s / 1.0 rad/s | 超出阈值直接钳位并计数 |
+| 斜率限制 | `max_linear_accel` / `max_angular_accel` | 2.0 m/s² / 4.0 rad/s² | 限制相邻周期速度突变，防止打滑 |
+| 数值合法性 | — | — | NaN / Inf 帧直接输出零速停车，不刷新看门狗 |
+| 指令看门狗 | `watchdog_timeout` | 0.5 s | 超时自动发布零速，恢复后从零速重新斜坡 |
+
+订阅 QoS 为 `RELIABLE + VOLATILE + depth=1`，避免积压旧指令干扰看门狗；节点以 10 Hz 发布 `/diagnostics`（`diagnostic_msgs/msg/DiagnosticArray`），包含 `watchdog_active`、`last_cmd_age_s`、`invalid_count`、`clamp_count`、`rate_limit_count`。所有数值参数支持运行时动态设置，非法值（非有限数或 ≤0）会被拒绝。
+
+**单元测试**（`test/test_cmd_vel_safety.py`，共 14 个用例，兼容 pytest 与 unittest）：
+
+```bash
+# 容器内
+cd /root/nav2_ws && source /opt/ros/humble/setup.bash && source install/setup.bash
+python3 -m pytest -q /root/nav2_ws/src/nav2_demo/test/
+# 或 colcon test --packages-select nav2_demo && colcon test-result --verbose
+```
+
+**一键端到端验收**（编译 → 单元测试 → 安全护栏在线行为 → SLAM 建图 → Nav2 导航）：
+
+```bash
+bash /root/verify/e2e_check.sh
+```
+
+其中护栏在线验收 `verify/check_safety_governor.py` 会实际发送超限、NaN 与停发指令，断言限幅、斜率、零速停车与诊断上报。
+
+**CI**：`.github/workflows/ci.yml` 在 `ros:humble-ros-base` 容器中随 push / PR 自动执行编译、单元测试与脚本语法检查。仓库采用 Apache-2.0 许可证（见 `LICENSE`）。

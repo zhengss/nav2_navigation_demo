@@ -1,0 +1,50 @@
+name: ROS2 Humble CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-22.04
+    container:
+      image: ros:humble-ros-base
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build and test tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            python3-pytest \
+            python3-colcon-common-extensions \
+            ros-humble-ament-pytest \
+            ros-humble-diagnostic-msgs
+          rm -rf /var/lib/apt/lists/*
+
+      - name: Build nav2_demo
+        shell: bash
+        run: |
+          mkdir -p /ws/src
+          cp -r "$GITHUB_WORKSPACE" /ws/src/nav2_demo
+          cd /ws
+          source /opt/ros/humble/setup.bash
+          colcon build --packages-select nav2_demo --symlink-install
+
+      - name: Run unit tests
+        shell: bash
+        run: |
+          cd /ws
+          source /opt/ros/humble/setup.bash
+          source install/setup.bash
+          python3 -m pytest -q src/nav2_demo/test/
+
+      - name: Syntax check launch and scripts
+        shell: bash
+        run: |
+          cd /ws/src/nav2_demo
+          python3 -m compileall -q src/nav2_demo test verify
+          bash -n verify/e2e_check.sh

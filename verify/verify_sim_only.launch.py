@@ -34,6 +34,7 @@ def generate_launch_description():
     safety = Node(
         package='nav2_demo', executable='cmd_vel_safety', name='cmd_vel_safety',
         output='screen',
-        parameters=[{'max_linear': 0.4, 'max_angular': 1.0, 'watchdog_timeout': 0.5}],
+        parameters=[{'max_linear': 0.4, 'max_angular': 1.0, 'watchdog_timeout': 0.5,
+                     'max_linear_accel': 2.0, 'max_angular_accel': 4.0}],
     )
     return LaunchDescription([gzserver, rsp, spawn, safety])
