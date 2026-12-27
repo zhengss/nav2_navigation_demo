@@ -1,4 +1,5 @@
-"""Nav2 完整导航栈：定位 + 规划 + 控制 + 恢复行为。
+"""
+Nav2 完整导航栈：定位 + 规划 + 控制 + 恢复行为.
 
 运行：ros2 launch nav2_demo navigation.launch.py map:=/path/to/nav2_map.yaml
 然后用 RViz 的 "2D Goal Pose" 点击目标点，小车自动导航过去。
@@ -8,7 +9,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction
 from launch.substitutions import LaunchConfiguration
-from launch_ros.actions import Node, SetRemap
+from launch_ros.actions import Node
 
 
 def generate_launch_description():

@@ -1,4 +1,5 @@
-"""cmd_vel 安全护栏节点 (Safety Governor)
+"""
+cmd_vel 安全护栏节点 (Safety Governor).
 
 作用：夹在 Nav2 与底盘之间，对速度指令做多层保护：
   1. 数值合法性：拒绝 NaN / Inf，非法帧直接输出零速停车；
@@ -23,12 +24,12 @@ from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 
 
 def clamp(value, limit):
-    """把数值限制在 [-limit, limit]。"""
+    """把数值限制在 [-limit, limit]."""
     return max(-limit, min(limit, value))
 
 
 def is_finite_twist(msg):
-    """检查 Twist 的所有字段是否为有限数，防止 NaN/Inf 传播到底盘。"""
+    """检查 Twist 的所有字段是否为有限数，防止 NaN/Inf 传播到底盘."""
     return all(math.isfinite(v) for v in (
         msg.linear.x, msg.linear.y, msg.linear.z,
         msg.angular.x, msg.angular.y, msg.angular.z,
@@ -36,7 +37,7 @@ def is_finite_twist(msg):
 
 
 def rate_limit(previous, target, max_delta):
-    """把目标值相对上一拍的变化限制在 max_delta 内。"""
+    """把目标值相对上一拍的变化限制在 max_delta 内."""
     delta = target - previous
     if abs(delta) <= max_delta:
         return target
@@ -47,7 +48,8 @@ def compute_safe_cmd(msg, dt, max_linear, max_angular,
                      max_linear_accel, max_angular_accel,
                      prev_linear_x=0.0, prev_linear_y=0.0,
                      prev_angular_z=0.0):
-    """计算安全速度指令，返回 (Twist, flags)。
+    """
+    计算安全速度指令，返回 (Twist, flags).
 
     flags 包含 invalid / clamped / rate_limited 三个布尔标记，便于诊断与测试。
     """

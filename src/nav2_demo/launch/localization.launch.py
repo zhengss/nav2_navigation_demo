@@ -1,4 +1,5 @@
-"""AMCL 定位：加载已保存的地图，用 AMCL 定位。
+"""
+AMCL 定位：加载已保存的地图，用 AMCL 定位.
 
 运行：ros2 launch nav2_demo localization.launch.py map:=/path/to/nav2_map.yaml
 """

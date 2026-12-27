@@ -1,4 +1,5 @@
-"""启动 Gazebo 仿真世界 + 生成差速小车。
+"""
+启动 Gazebo 仿真世界 + 生成差速小车.
 
 运行：ros2 launch nav2_demo spawn_robot.launch.py
 """
@@ -6,7 +7,7 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
-from launch.substitutions import LaunchConfiguration, Command
+from launch.substitutions import Command
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 

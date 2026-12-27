@@ -29,7 +29,7 @@ check_build() {
 
 check_unit_test() {
   source "$WS/install/setup.bash"
-  python3 -m pytest -q "$ROOT/../test"
+  python3 -m pytest -q "$WS/src/nav2_demo/test"
 }
 
 check_safety() {

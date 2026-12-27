@@ -1,4 +1,5 @@
-"""SLAM 建图：启动 slam_toolbox 在线建图。
+"""
+SLAM 建图：启动 slam_toolbox 在线建图.
 
 运行：ros2 launch nav2_demo slam.launch.py
 另开终端用键盘控制机器人走遍房间：ros2 run teleop_twist_keyboard teleop_twist_keyboard
@@ -8,7 +9,6 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
-from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 
 
