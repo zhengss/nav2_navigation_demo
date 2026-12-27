@@ -21,7 +21,6 @@ jobs:
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             python3-pytest \
             python3-colcon-common-extensions \
-            ros-humble-ament-pytest \
             ros-humble-diagnostic-msgs
           rm -rf /var/lib/apt/lists/*
 
